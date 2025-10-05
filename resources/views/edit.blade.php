@@ -8,33 +8,46 @@
                         <h4 class="card-title">Edit Product</h4>
                         <a href="/product" class="btn btn-outline-danger flex items-center">Back</a>
                     </div>
-                    <form  class="forms-sample" method="POST" enctype="multipart/form-data">
+                    <form action="{{ route('product.update',$product->id) }}" class="forms-sample" method="POST" enctype="multipart/form-data">
+                      @csrf
                       <div class="form-group">
                         <label for="name">Product Name</label>
-                        <input name="name" type="text" class="form-control" id="name" placeholder="Name">
+                        <input name="name" value="{{ ($product->name) }}" type="text" class="form-control @error('name') is-invalid
+                        @enderror" id="name" placeholder="Name">
+                        @error('name')
+                         <p class="text-danger">{{ $message }}</p>
+                        @enderror
                       </div>
                       <div class="form-group">
                         <label for="price">Product Price</label>
-                        <input name="price" type="price" class="form-control" id="price" placeholder="Price">
+                        <input name="price" value="{{ ($product->price) }}" type="price" class="form-control @error('price') is-invalid
+                        @enderror" id="price" placeholder="Price">
+                         @error('price')
+                         <p class="text-danger">{{ $message }}</p>
+                        @enderror
                       </div>
                       <div class="form-group">
                         <label for="qty">Product Qty</label>
-                        <input type="number" class="form-control" id="qty" placeholder="Product Qty">
+                        <input type="number" name="qty"  value="{{ ($product->qty) }}" class="form-control @error('qty') is-invalid
+                        @enderror" id="qty" placeholder="Product Qty">
+                         @error('qty')
+                         <p class="text-danger">{{ $message }}</p>
+                        @enderror
                       </div>
                       <div class="form-group">
                         <label>Product Image</label>
-                        <input type="file" name="img[]" class="file-upload-default">
-                        <div class="input-group col-xs-12">
-                          <input type="text" class="form-control file-upload-info" disabled placeholder="Upload Image">
-                          <span class="input-group-append">
-                            <button class="file-upload-browse btn btn-info" type="button">Upload</button>
-                          </span>
-                        </div>
+                        <input type="hidden" name="old_image" value="{{ $product->image }}">
+                        <input type="file"  id="image" name="image" class="form-control">
                       </div>
 
+                      @if ($product->image !=null)
+                        <div>
+                          <img src="{{ asset('uploads/'.$product->image) }}" alt="" width="30">
+                        </div>
+                      @endif
                       <div class="form-group">
                         <label for="desc">Description</label>
-                        <textarea class="form-control" id="desc" rows="2"></textarea>
+                        <textarea class="form-control" name="desc" id="desc" rows="2">{{ $product->desc }}</textarea>
                       </div>
                       <button type="submit" class="btn btn-success mr-2">Submit</button>
                       <button class="btn btn-light">Cancel</button>
